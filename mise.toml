@@ -1,0 +1,12 @@
+[tools]
+"github:sakuro/factorix" = "latest"
+
+[tasks."convert-to-json"]
+run = "factorix blueprint decode blueprints/balancer_book.txt -o blueprints/balancer_book.json"
+outputs = "blueprints/balancer_book.json"
+
+[tasks.rewrite]
+depends = ["convert-to-json"]
+run = "python3 -I scripts/rewrite_balancer_book.py blueprints/balancer_book.json blueprints"
+sources = ["scripts/rewrite_balancer_book.py", "blueprints/balancer_book.json"]
+outputs = ["blueprints/balancer_book.basic.json", "blueprints/balancer_book.fast.json", "blueprints/balancer_book.express.json", "blueprints/balancer_book.turbo.json"]
